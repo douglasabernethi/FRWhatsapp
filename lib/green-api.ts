@@ -1,5 +1,5 @@
 import "server-only";
-function required(name:string){const value=process.env[name]?.trim();if(!value)throw new Error(`Missing server configuration: ${name}`);return value.replace(/\\/$/,"");}
+function required(name:string){const value=process.env[name]?.trim();if(!value)throw new Error(`Missing server configuration: ${name}`);return value.endsWith("/")?value.slice(0,-1):value;}
 function endpoint(method:string,hostName="GREEN_API_URL"){const [path,query]=method.split("?",2);return `${required(hostName)}/waInstance${encodeURIComponent(required("GREEN_API_INSTANCE_ID"))}/${path}/${encodeURIComponent(required("GREEN_API_TOKEN"))}${query?`?${query}`:""}`;}
 async function parse<T>(response:Response):Promise<T>{const raw=await response.text();let data:unknown=null;try{data=raw?JSON.parse(raw):null;}catch{data={message:raw};}if(!response.ok){const msg=typeof data==="object"&&data&&"message" in data?String((data as {message:unknown}).message):`GREEN-API HTTP ${response.status}`;throw new Error(msg);}return data as T;}
 async function call<T>(method:string,init?:RequestInit,hostName="GREEN_API_URL"):Promise<T>{return parse<T>(await fetch(endpoint(method,hostName),{...init,cache:"no-store",signal:AbortSignal.timeout(65000),headers:{"Content-Type":"application/json",...init?.headers}}));}
