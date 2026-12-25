@@ -14,7 +14,7 @@ Copy `.env.example` to `.env.local` and configure:
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY` (server only; never NEXT_PUBLIC)
-- `GREEN_API_URL`, `GREEN_API_INSTANCE_ID`, `GREEN_API_TOKEN`
+- `GREEN_API_URL`, `GREEN_MEDIA_URL`, `GREEN_API_INSTANCE_ID`, `GREEN_API_TOKEN`
 - `GREEN_WEBHOOK_BEARER_TOKEN`
 
 Rotate the GREEN-API token previously shared in chat before use. Never commit credentials.
@@ -45,7 +45,7 @@ Open http://localhost:3000.
 - `GET /api/green/messages?chatId=...` — read stored messages (authenticated).
 - `GET /api/green/contacts` — synchronize the provider contact list (authenticated).
 - `POST /api/admin/invite` — invitation-only user provisioning for administrators.
-- `POST /api/green/send` — send text (authenticated).
+- `POST /api/green/send` — send text (authenticated).\n- `POST /api/green/files` — upload and send one file (multipart; max 100 MB).\n- `GET /api/green/account` — read linked WhatsApp account profile and state.\n- `POST /api/green/profile-picture` — set account avatar using JPEG.\n- `POST /api/green/status` — queue a media status using a publicly reachable HTTPS media URL.\n- `POST /api/green/notifications/pull` — receive one queued notification, process it, then acknowledge/delete it.
 - `POST /api/green/webhook` — bearer-token protected provider webhook.
 
 ## Release blockers
