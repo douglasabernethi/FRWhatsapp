@@ -1,7 +1,7 @@
 "use client";
 import {useCallback,useEffect,useMemo,useState} from "react";
 import {createClient} from "@/lib/supabase/client";
-import {LogOut,MessageSquare,RefreshCw,Search,Send,Settings,ShieldCheck} from "lucide-react";
+import {LogOut,MessageSquare,RefreshCw,Search,Send,ShieldCheck} from "lucide-react";
 type Chat={chat_id:string;title:string|null;unread_count:number;last_message_preview:string|null};
 type Message={provider_message_id:string;chat_id:string;direction:string;message_type:string;text_content:string|null;status:string|null;provider_timestamp:string|null};
 export default function Workspace({email,displayName,role,signOutAction}:{email:string;displayName:string;role:string;signOutAction:()=>Promise<void>}){
