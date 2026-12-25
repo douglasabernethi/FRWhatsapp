@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { AuthShell } from "@/components/auth-shell";
 import { signIn } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -12,6 +14,7 @@ const errorMessages: Record<string, string> = {
   confirmation: "Confirm your email address before signing in. Check your inbox for the confirmation link.",
   "rate-limit": "There have been too many sign-in attempts. Wait a moment and try again.",
   unavailable: "Sign-in is temporarily unavailable. Please try again shortly.",
+  "reset-link": "That sign-in link is invalid or expired. Request a new one to continue.",
 };
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
@@ -21,78 +24,56 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
     : null;
 
   return (
-    <main className="auth-shell">
-      <section className="auth-intro" aria-labelledby="auth-intro-title">
-        <div className="auth-brand">
-          <span className="auth-logo" role="img" aria-label="FRWhatsApp app icon" />
-          <div>
-            <p className="auth-wordmark">FRWhatsApp</p>
-            <p className="auth-brand-note">PRIVATE MESSAGING WORKSPACE</p>
-          </div>
-        </div>
+    <AuthShell>
+      <div className="auth-card-heading">
+        <p className="auth-card-kicker">WORKSPACE ACCESS</p>
+        <h2 id="login-title">Welcome back</h2>
+        <p>Sign in with the email and password from your workspace invitation.</p>
+      </div>
 
-        <div className="auth-intro-copy">
-          <p className="auth-overline">YOUR CONVERSATIONS, CONNECTED</p>
-          <h1 id="auth-intro-title">One place for the conversations that move work forward.</h1>
-          <p className="auth-intro-description">
-            Secure access to your connected WhatsApp workspace.
-          </p>
-        </div>
-
-        <p className="auth-footnote">
-          <span className="auth-status-dot" aria-hidden="true" />
-          Private workspace <span aria-hidden="true">·</span> Invitation only
+      {errorMessage ? (
+        <p className="auth-error" role="alert">
+          {errorMessage}
         </p>
-      </section>
+      ) : null}
 
-      <section className="auth-card" aria-labelledby="login-title">
-        <div className="auth-card-heading">
-          <p className="auth-card-kicker">WORKSPACE ACCESS</p>
-          <h2 id="login-title">Welcome back</h2>
-          <p>Sign in with the email and password from your workspace invitation.</p>
+      <form action={signIn} className="auth-form">
+        <div className="auth-field">
+          <label htmlFor="email">Work email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            required
+          />
         </div>
 
-        {errorMessage ? (
-          <p className="auth-error" role="alert">
-            {errorMessage}
-          </p>
-        ) : null}
+        <div className="auth-field">
+          <label htmlFor="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+          />
+        </div>
 
-        <form action={signIn} className="auth-form">
-          <div className="auth-field">
-            <label htmlFor="email">Work email</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="username"
-              autoCapitalize="none"
-              spellCheck={false}
-              required
-            />
-          </div>
+        <button className="auth-submit" type="submit">
+          Sign in to workspace
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
 
-          <div className="auth-field">
-            <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-            />
-          </div>
-
-          <button className="auth-submit" type="submit">
-            Sign in to workspace
-            <span aria-hidden="true">→</span>
-          </button>
-        </form>
-
-        <p className="auth-help">
-          Access is invitation-only. Contact your workspace administrator if you need an account.
-        </p>
-      </section>
-    </main>
+      <div className="auth-card-footer">
+        <Link className="auth-link" href="/login/reset">
+          Forgot your password?
+        </Link>
+        <p>Access is invitation-only. Contact your workspace administrator if you need an account.</p>
+      </div>
+    </AuthShell>
   );
 }

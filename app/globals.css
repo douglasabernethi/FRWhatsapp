@@ -29,6 +29,11 @@
 .auth-submit:focus-visible{outline:2px solid var(--auth-text);outline-offset:3px}
 .auth-submit span{font-size:1.2rem}
 .auth-error{margin:1.25rem 0 0;padding:.8rem .9rem;border:1px solid color-mix(in srgb,var(--auth-muted) 36%,transparent);border-radius:.6rem;color:var(--auth-text);font-size:.9rem;line-height:1.5}
+.auth-card-footer{display:grid;gap:.75rem;margin:1.4rem 0 0;padding-top:1.1rem;border-top:1px solid color-mix(in srgb,var(--auth-muted) 22%,transparent)}
+.auth-card-footer p{margin:0;color:var(--auth-muted);font-size:.8rem;line-height:1.55}
+.auth-link{width:fit-content;color:var(--auth-text);font-size:.85rem;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.auth-link:hover{color:var(--auth-muted)}
+.auth-notice{margin:1.25rem 0 0;padding:.8rem .9rem;border:1px solid color-mix(in srgb,var(--auth-muted) 36%,transparent);border-radius:.6rem;color:var(--auth-text);font-size:.9rem;line-height:1.5}
 .auth-help{margin:1.4rem 0 0;padding-top:1.1rem;border-top:1px solid color-mix(in srgb,var(--auth-muted) 22%,transparent);color:var(--auth-muted);font-size:.8rem;line-height:1.55}
 @media(max-width:760px){.auth-shell{grid-template-columns:1fr;gap:2rem;align-content:center;padding:1.25rem}.auth-intro{width:min(100%,29rem);gap:1.5rem}.auth-intro-copy,.auth-footnote{display:none}.auth-card{width:min(100%,29rem)}}
 @media(prefers-reduced-motion:reduce){.auth-submit{transition:none}}
