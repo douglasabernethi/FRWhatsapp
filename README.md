@@ -1,60 +1,50 @@
 # FRWhatsApp
 
-FRWhatsApp is an Android-first, web-capable messaging client interface backed by a private server integration with GREEN-API. It connects to the WhatsApp account configured in the GREEN-API instance; it is not a separate WhatsApp network and does not create independent WhatsApp accounts.
+Responsive messaging workspace for the WhatsApp account connected through GREEN-API. This is a client application for one linked WhatsApp instance, not a separate WhatsApp network.
 
-## Current implementation
+## Stack
+- Next.js App Router / TypeScript
+- Supabase Auth, Postgres, RLS and Realtime
+- GREEN-API server-side integration
+- Installable PWA shell for Android browsers
 
-- Next.js application foundation and responsive dark interface.
-- Server-only GREEN-API client.
-- Server routes for instance state, settings, and text-message sending.
-- Environment-variable template and secret-handling guidance.
+## Environment
+Copy `.env.example` to `.env.local` and configure:
+- `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` (server only; never NEXT_PUBLIC)
+- `GREEN_API_URL`, `GREEN_API_INSTANCE_ID`, `GREEN_API_TOKEN`
+- `GREEN_WEBHOOK_BEARER_TOKEN`
 
-The interface must not fabricate conversations, contacts, message receipts, connection states, or successful sends. Features not implemented or not supported by the configured GREEN-API instance must remain unavailable rather than being simulated.
+Rotate the GREEN-API token previously shared in chat before use. Never commit credentials.
 
-## Requirements
+## Database and authentication
+Apply `supabase/migrations/202612250001_initial_schema.sql` to a dedicated active Supabase project. Configure Supabase Auth email confirmation and allow `https://YOUR_DOMAIN/auth/confirm` as a redirect URL. Promote the first admin in the SQL editor after registration:
+```sql
+update public.profiles set role='admin'
+where id=(select id from auth.users where email='ADMIN_EMAIL');
+```
+All public tables have RLS enabled. Agents can read workspace messages; provider writes use the server-only service role.
 
-- Node.js 20.9 or newer
-- A GREEN-API instance connected to the WhatsApp account you intend to use
+## GREEN-API webhook
+Set webhook URL to `https://YOUR_DOMAIN/api/green/webhook`, set webhook token to `Bearer YOUR_GREEN_WEBHOOK_BEARER_TOKEN`, and enable incoming/outgoing/API-outgoing/status notifications. GREEN-API SetSettings reboots the instance and settings may take several minutes to apply.
 
-## Local setup
-
-1. Clone this repository.
-2. Install dependencies with `npm install`.
-3. Copy `.env.example` to `.env.local`.
-4. Fill in the GREEN-API values on the server only:
-   - `GREEN_API_URL`
-   - `GREEN_MEDIA_URL`
-   - `GREEN_API_INSTANCE_ID`
-   - `GREEN_API_TOKEN`
-5. Start the development server with `npm run dev`.
-
+## Local development
+```bash
+npm install
+npm run dev
+``
 Open http://localhost:3000.
 
-## Security
+## API
+- `GET /api/green/state` — provider instance state (authenticated).
+- `GET /api/green/settings` — provider settings (authenticated).
+- `GET /api/green/chats` — sync chat list (authenticated).
+- `POST /api/green/history` — sync one chat history (authenticated).
+- `GET /api/green/messages?chatId=...` — read stored messages (authenticated).
+- `POST /api/green/send` — send text (authenticated).
+- `POST /api/green/webhook` — bearer-token protected provider webhook.
 
-- Never commit `.env.local`, access tokens, QR payloads, or session secrets.
-- Never prefix GREEN-API secrets with `NEXT_PUBLIC_`.
-- The GREEN-API token previously shared in a chat should be rotated before use.
-- Use HTTPS in production.
-- Restrict access to the application before enabling message-sending endpoints for multiple users. The initial scaffold does not yet implement production user authentication or authorization.
-- Add rate limiting, audit logging, CSRF/origin protections, and per-user authorization before public deployment.
-
-## API routes
-
-- `GET /api/green/state` — instance connection state.
-- `GET /api/green/settings` — instance settings.
-- `POST /api/green/send` — send a text message. JSON body: `{ "chatId": "2348012345678@c.us", "message": "Hello" }`.
-
-These routes call GREEN-API from the server. They return provider errors rather than claiming success when a provider request fails.
-
-## Roadmap
-
-1. Authentication and account access control.
-2. Real conversation/contact synchronization using GREEN-API receive notifications and history capabilities.
-3. Message composer, delivery/read status, media handling, and push notifications where supported.
-4. Persistent application database and Android packaging.
-5. Automated integration tests against a dedicated test instance.
-
-## License
-
-All rights reserved unless a license is added by the repository owner.
+## Release blockers
+This repository has not yet been built or deployed in a live environment. Database schema must be applied, Supabase and GREEN-API credentials configured, webhook URL registered, and real account tests passed. Media transfer/preview, voice playback, push notifications, group management, advanced receipts, account administration UI, rate limiting, CSRF/origin controls, operational monitoring, backups, Android native packaging and store signing remain to be completed and tested. The PWA manifest makes the web app installable in supported Android browsers; it is not a native Android APK.
