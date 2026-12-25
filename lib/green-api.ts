@@ -16,3 +16,5 @@ export const setProfilePicture=(file:File)=>{const form=new FormData();form.set(
 export const sendMediaStatus=(data:{urlFile:string;fileName:string;caption?:string;participants?:string[]})=>call<{idMessage?:string}>("sendMediaStatus",{method:"POST",body:JSON.stringify(data)});
 export const receiveNotification=(timeout=5)=>call<{receiptId?:number;body?:Record<string,unknown>}|null>(`receiveNotification?receiveTimeout=${timeout}`,undefined,"GREEN_API_URL");
 export const deleteNotification=(receiptId:number)=>call<Record<string,unknown>>(`deleteNotification/${receiptId}`,{method:"DELETE"});
+
+export const uploadFileToStorage=async(file:File)=>{const headers:Record<string,string>={"Content-Type":file.type||"application/octet-stream","GA-Filename":file.name};return parse<{urlFile:string}>(await fetch(endpoint("uploadFile","GREEN_MEDIA_URL"),{method:"POST",headers,body:file,cache:"no-store",signal:AbortSignal.timeout(120000)}));};
