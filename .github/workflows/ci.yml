@@ -1,0 +1,36 @@
+name: FRWhatsApp CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - run: npm run typecheck
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_build_only
+          SUPABASE_SERVICE_ROLE_KEY: build_only_not_a_real_secret
+          GREEN_API_URL: https://example.green-api.com
+          GREEN_API_INSTANCE_ID: "0000000000"
+          GREEN_API_TOKEN: build_only_not_a_real_secret
+          GREEN_WEBHOOK_BEARER_TOKEN: build_only_not_a_real_secret
+          NEXT_PUBLIC_SITE_URL: https://example.invalid
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_build_only
+          SUPABASE_SERVICE_ROLE_KEY: build_only_not_a_real_secret
+          GREEN_API_URL: https://example.green-api.com
+          GREEN_API_INSTANCE_ID: "0000000000"
+          GREEN_API_TOKEN: build_only_not_a_real_secret
+          GREEN_WEBHOOK_BEARER_TOKEN: build_only_not_a_real_secret
+          NEXT_PUBLIC_SITE_URL: https://example.invalid
