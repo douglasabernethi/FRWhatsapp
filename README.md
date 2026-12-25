@@ -45,7 +45,12 @@ Open http://localhost:3000.
 - `GET /api/green/messages?chatId=...` — read stored messages (authenticated).
 - `GET /api/green/contacts` — synchronize the provider contact list (authenticated).
 - `POST /api/admin/invite` — invitation-only user provisioning for administrators.
-- `POST /api/green/send` — send text (authenticated).\n- `POST /api/green/files` — upload and send one file (multipart; max 100 MB).\n- `GET /api/green/account` — read linked WhatsApp account profile and state.\n- `POST /api/green/profile-picture` — set account avatar using JPEG.\n- `POST /api/green/status` — queue a media status using a publicly reachable HTTPS media URL.\n- `POST /api/green/notifications/pull` — receive one queued notification, process it, then acknowledge/delete it.
+- `POST /api/green/send` — send text (authenticated).
+- `POST /api/green/files` — upload and send one file (multipart; max 100 MB).
+- `GET /api/green/account` — read linked WhatsApp account profile and state.
+- `POST /api/green/profile-picture` — set account avatar using JPEG.
+- `POST /api/green/status` — queue a media status using a publicly reachable HTTPS media URL.
+- `POST /api/green/notifications/pull` — receive one queued notification, process it, then acknowledge/delete it.
 - `POST /api/green/webhook` — bearer-token protected provider webhook.
 
 ## Release blockers
