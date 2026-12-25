@@ -1,0 +1,4 @@
+import {NextRequest,NextResponse} from "next/server";
+import {requireUser} from "@/lib/auth";
+export const dynamic="force-dynamic";
+export async function GET(req:NextRequest){try{const {supabase}=await requireUser();const chatId=req.nextUrl.searchParams.get("chatId");if(!chatId||chatId.length>128)return NextResponse.json({ok:false,error:"chatId required"},{status:400});const {data,error}=await supabase.from("messages").select("provider_message_id,chat_id,direction,message_type,text_content,status,provider_timestamp,sender_name").eq("chat_id",chatId).order("provider_timestamp",{ascending:true}).limit(300);if(error)throw error;return NextResponse.json({ok:true,data},{headers:{"Cache-Control":"private, no-store"}});}catch(e){return NextResponse.json({ok:false,error:e instanceof Error?e.message:"Unable to load messages"},{status:401});}}
