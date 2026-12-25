@@ -1,3 +1,79 @@
-import {signIn} from "./actions";
-export const dynamic="force-dynamic";
-export default async function LoginPage({searchParams}:{searchParams:Promise<{error?:string}>}){const p=await searchParams;const errors:Record<string,string>={missing:"Enter your email and password.",invalid:"Email or password is incorrect.",confirmation:"Email confirmation failed."};return <main className="auth"><section><div className="brand"><b aria-label="FRWhatsApp"/></div><small>PRIVATE MESSAGING WORKSPACE</small><h1>Welcome back.</h1><p>Sign in to access your connected messaging workspace.</p>{p.error&&<aside>{errors[p.error]??"Authentication failed."}</aside>}<form action={signIn}><label>Email address</label><input name="email" type="email" autoComplete="email" required/><label>Password</label><input name="password" type="password" autoComplete="current-password" required/><button>Sign in</button></form><p className="fine">Access is invitation-only. Contact your workspace administrator if you need an account.</p></section><style>{`.auth{min-height:100dvh;display:grid;place-items:center;padding:24px;background:#050505;background-image:radial-gradient(#ffffff0b .8px,transparent .8px);background-size:22px 22px}.auth section{width:min(450px,100%);padding:clamp(26px,5vw,42px);background:#0b0b0b;border:1px solid #292929;border-radius:20px;box-shadow:0 30px 100px #000b}.brand{display:flex;align-items:center}.brand b{display:block;width:58px;height:58px;border:1px solid #333;border-radius:17px;background:#111 url("https://cdn.phototourl.com/anon/2026-12-25-05cda50e-c302-4897-93da-cce48c45289a.png") center/cover no-repeat}.auth small{display:block;color:#858585;letter-spacing:2px;margin-top:35px;font-size:9px;font-weight:650}.auth h1{font-size:34px;letter-spacing:-1.4px;margin:13px 0 8px}.auth p{color:#999;font-size:13px;line-height:1.7}.auth label{display:block;color:#bbb;font-size:11px;font-weight:600;margin:19px 0 8px}.auth input{width:100%;padding:14px;border:1px solid #303030;background:#050505;color:white;border-radius:10px;outline:none;font-size:13px}.auth input:focus{border-color:#777}.auth button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:10px;background:#f2f2f2;color:#090909;font-size:12px;font-weight:750;transition:.15s}.auth button:hover{background:#fff;transform:translateY(-1px)}.auth aside{padding:11px 13px;border:1px solid #444;color:#eee;background:#171717;border-radius:9px;font-size:12px;margin:14px 0}.auth .fine{font-size:10px;color:#777;margin-top:21px;padding-top:17px;border-top:1px solid #242424}`}</style></main>}
+import Link from "next/link";
+import { AuthShell } from "@/components/auth-shell";
+import { signIn } from "./actions";
+
+export const dynamic = "force-dynamic";
+
+type LoginPageProps = {
+  searchParams: Promise<{ error?: string }>;
+};
+
+const errorMessages: Record<string, string> = {
+  missing: "Enter your workspace email and password.",
+  invalid: "Email or password is incorrect.",
+  confirmation: "Confirm your email address before signing in. Check your inbox for the confirmation link.",
+  "rate-limit": "There have been too many sign-in attempts. Wait a moment and try again.",
+  unavailable: "Sign-in is temporarily unavailable. Please try again shortly.",
+  "reset-link": "That sign-in link is invalid or expired. Request a new one to continue.",
+};
+
+export default async function LoginPage({ searchParams }: LoginPageProps) {
+  const params = await searchParams;
+  const errorMessage = params.error
+    ? errorMessages[params.error] ?? "Sign-in could not be completed."
+    : null;
+
+  return (
+    <AuthShell>
+      <div className="auth-card-heading">
+        <p className="auth-card-kicker">WORKSPACE ACCESS</p>
+        <h2 id="login-title">Welcome back</h2>
+        <p>Sign in with the email and password from your workspace invitation.</p>
+      </div>
+
+      {errorMessage ? (
+        <p className="auth-error" role="alert">
+          {errorMessage}
+        </p>
+      ) : null}
+
+      <form action={signIn} className="auth-form">
+        <div className="auth-field">
+          <label htmlFor="email">Work email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="username"
+            autoCapitalize="none"
+            spellCheck={false}
+            required
+          />
+        </div>
+
+        <div className="auth-field">
+          <label htmlFor="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+          />
+        </div>
+
+        <button className="auth-submit" type="submit">
+          Sign in to workspace
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div className="auth-card-footer">
+        <Link className="auth-link" href="/login/reset">
+          Forgot your password?
+        </Link>
+        <p>Access is invitation-only. Contact your workspace administrator if you need an account.</p>
+      </div>
+    </AuthShell>
+  );
+}
