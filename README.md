@@ -49,9 +49,9 @@ Open http://localhost:3000.
 - `POST /api/green/files` — upload and send one file (multipart; max 100 MB).
 - `GET /api/green/account` — read linked WhatsApp account profile and state.
 - `POST /api/green/profile-picture` — set account avatar using JPEG.
-- `POST /api/green/status` — queue a media status using a publicly reachable HTTPS media URL.
+- `POST /api/green/status` — upload an image or MP4 video to GREEN-API storage, then publish it as a media status (multipart; max 100 MB).
 - `POST /api/green/notifications/pull` — receive one queued notification, process it, then acknowledge/delete it.
 - `POST /api/green/webhook` — bearer-token protected provider webhook.
 
 ## Release blockers
-This repository has not yet been built or deployed in a live environment. Database schema must be applied, Supabase and GREEN-API credentials configured, webhook URL registered, and real account tests passed. Media transfer/preview, voice playback, push notifications, group management, advanced receipts, account administration UI, rate limiting, CSRF/origin controls, operational monitoring, backups, Android native packaging and store signing remain to be completed and tested. The PWA manifest makes the web app installable in supported Android browsers; it is not a native Android APK.
+This repository has not yet been built or deployed in a live environment. Database schema must be applied, Supabase and GREEN-API credentials configured, webhook URL registered, and real account tests passed. Media status publishing requires GREEN-API beta status-method access. Status media should use a vertical 9:16 image; MP4 videos longer than one minute are cut to one minute by GREEN-API. An empty participants list publishes to all contacts; recipients generally need to have the sender's number saved to see the status. Rich media preview, voice playback, push notifications, group management, advanced receipts, account administration UI, rate limiting, CSRF/origin controls, operational monitoring, backups, Android native packaging and store signing remain to be completed and tested. The PWA manifest makes the web app installable in supported Android browsers; it is not a native Android APK.
