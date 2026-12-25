@@ -15,7 +15,7 @@ export async function POST(req:NextRequest){
   if(caption.length>1024)return NextResponse.json({ok:false,error:"Caption must be 1,024 characters or fewer"},{status:400});
   let participants:string[]=[];
   const raw=String(form.get("participants")??"[]");
-  try{const parsed=JSON.parse(raw);if(!Array.isArray(parsed))throw new Error();participants=parsed.filter((x:unknown)=>typeof x==="string"&&/^[0-9]+@c\\.us$/.test(x));if(participants.length!==parsed.length)throw new Error();}catch{return NextResponse.json({ok:false,error:"Participants must be a JSON array of WhatsApp contact IDs"},{status:400});}
+  try{const parsed=JSON.parse(raw);if(!Array.isArray(parsed))throw new Error();participants=parsed.filter((x:unknown)=>typeof x==="string"&&/^[0-9]+@c\.us$/.test(x));if(participants.length!==parsed.length)throw new Error();}catch{return NextResponse.json({ok:false,error:"Participants must be a JSON array of WhatsApp contact IDs"},{status:400});}
   const uploaded=await uploadFileToStorage(file);
   if(!uploaded.urlFile||!/^https:\/\//i.test(uploaded.urlFile))throw new Error("GREEN-API did not return a usable direct media URL");
   const data=await sendMediaStatus({urlFile:uploaded.urlFile,fileName:file.name,caption,participants});
