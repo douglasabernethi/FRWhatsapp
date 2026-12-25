@@ -43,6 +43,8 @@ Open http://localhost:3000.
 - `GET /api/green/chats` — sync chat list (authenticated).
 - `POST /api/green/history` — sync one chat history (authenticated).
 - `GET /api/green/messages?chatId=...` — read stored messages (authenticated).
+- `GET /api/green/contacts` — synchronize the provider contact list (authenticated).
+- `POST /api/admin/invite` — invitation-only user provisioning for administrators.
 - `POST /api/green/send` — send text (authenticated).
 - `POST /api/green/webhook` — bearer-token protected provider webhook.
 
