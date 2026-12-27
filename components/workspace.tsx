@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
-  ArrowLeft, Bell, Camera, Check, CheckCheck, ChevronDown, CircleHelp, FilePlus2,
+  ArrowLeft, Bell, Camera, Check, CheckCheck, CircleHelp, FilePlus2,
   ImagePlus, LogOut, MessageCircle, MessageSquare, MoreHorizontal, Paperclip,
-  Phone, Plus, Radio, RefreshCw, Search, Send, Settings, ShieldCheck,
-  Smartphone, Users, Video, X
+  Radio, RefreshCw, Search, Send, Settings, ShieldCheck, Smartphone, Users, X
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -228,7 +227,7 @@ export default function Workspace({ email, displayName, role, signOutAction }: {
               <button className="icon-button" onClick={() => void sync()} disabled={busy} aria-label="Refresh conversations"><RefreshCw className={busy ? "spin" : ""} size={17} /></button>
             </header>
             <div className="connection-line"><span className={connection.toLowerCase() === "connected" || connection.toLowerCase() === "authorized" ? "dot live" : "dot"} /> <span>WhatsApp</span><b>{connection}</b></div>
-            <label className="search-box"><Search size={17} /><input value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Search or start a new chat" /><kbd>⌘ K</kbd></label>
+            <label className="search-box"><Search size={17} /><input value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Search conversations" /></label>
             <div className="filter-row">
               <button className={chatFilter === "all" ? "filter active-filter" : "filter"} onClick={() => setChatFilter("all")}>All <span>{chats.length}</span></button>
               <button className={chatFilter === "unread" ? "filter active-filter" : "filter"} onClick={() => setChatFilter("unread")}>Unread <span>{unreadTotal}</span></button>
